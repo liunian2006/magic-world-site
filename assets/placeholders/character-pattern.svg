@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b2145"/><stop offset="1" stop-color="#0b0f1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="#d8b46a" opacity="0.35">
+    <circle cx="600" cy="370" r="150"/>
+    <circle cx="600" cy="370" r="110"/>
+    <path d="M600 200 V540 M430 370 H770"/>
+    <path d="M600 250 L640 330 L720 370 L640 410 L600 490 L560 410 L480 370 L560 330 Z"/>
+  </g>
+  <rect x="60" y="60" width="1080" height="680" fill="none" stroke="#d8b46a" stroke-width="2" stroke-dasharray="10 8" opacity="0.8"/>
+  <text x="600" y="620" text-anchor="middle" fill="#d8b46a" font-family="sans-serif" font-size="58">角色纹样</text>
+  <text x="600" y="672" text-anchor="middle" fill="#8f8aa8" font-family="sans-serif" font-size="26">替换为你的纹样图（图腾、刺绣、符号……）</text>
+  <text x="600" y="710" text-anchor="middle" fill="#5f5a78" font-family="sans-serif" font-size="20">assets/characters/pattern-1.jpg</text>
+</svg>

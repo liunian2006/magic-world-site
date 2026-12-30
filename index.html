@@ -1,0 +1,594 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVE THE PRINCESS · 拯救公主</title>
+
+  <!-- 学生可改 1：换掉页面标题（浏览器标签上显示的文字） -->
+  <meta name="description" content="学生原创魔法世界设计作品展示站" />
+
+  <!-- 学生可改 2：想换字体，改这里或 styles.css 顶部的 --font-* 变量 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=15" />
+</head>
+<body>
+  <!-- 背景异化层 + 星空背景，星空在其上方 -->
+  <div class="bg-corrupt" id="bgCorrupt" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- 侵蚀进程指示器：随滚动从 000% 到 100% -->
+  <div class="corrupt-meter" id="corruptMeter" aria-hidden="true">
+    <span class="corrupt-meter-label">侵蚀进程</span>
+    <span class="corrupt-meter-value" id="corruptMeterValue">000%</span>
+    <span class="corrupt-meter-bar"><i id="corruptMeterBar"></i></span>
+  </div>
+
+  <!-- 整屏故障闪烁层：滚动到约 70% 时触发 -->
+  <div class="glitch-flash" id="glitchFlash" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <!-- 学生可改 3：站名 / Logo。点右下角「UI 设置」可以上传自己的 Logo -->
+    <a class="logo" href="#top">
+      <img id="siteLogo" src="assets/ui/logo-title.png" alt="SAVE THE PRINCESS" />
+    </a>
+    <nav aria-label="主导航">
+      <a href="#world">世界架构</a>
+      <a href="#scenes">场景设计</a>
+      <a href="#characters">角色设计</a>
+      <a href="#ui">UI 设计</a>
+      <a href="#video">宣传视频</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO / 首屏 ============ -->
+    <section class="hero hero-cover">
+      <!-- 首屏背景图：点右上角「替换背景」直接换成自己的作品 -->
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <button class="hero-replace" type="button" id="heroReplace">✎ 替换背景</button>
+      <input type="file" id="heroFile" accept="image/*" hidden />
+
+      <p class="eyebrow">黑暗奇幻 · 死亡、记忆与遗忘之间的寓言</p>
+      <!-- 学生可改 4：主标题与副标题文案 -->
+      <h1 class="hero-title">
+        <span class="hero-title-top"><i>✦</i>Save the<i>✦</i></span>
+        <span class="hero-title-main">Princess</span>
+        <span class="hero-title-rule" aria-hidden="true"></span>
+      </h1>
+      <p class="lead">
+        在一个死者会化为白烬、唯有被记住才能继续存在的王国里，记忆成为权力，也成为诅咒。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#world">进入世界</a>
+        <a class="btn ghost" href="#video">观看宣传片</a>
+      </div>
+      <p class="scroll-hint">向下滚动探索 ↓</p>
+    </section>
+
+    <!-- ============ 01 世界架构 ============ -->
+    <section id="world" class="section">
+      <div class="section-head">
+        <!-- 标题头：学生可通过「UI 设置」上传自己的头图 -->
+        <div class="section-banner" id="bannerWorld">
+          <img src="assets/ui/bg-base.png" alt="世界架构标题头图" />
+          <div class="banner-shade"></div>
+          <div class="banner-title">
+            <span class="num">01</span>
+            <h2>世界架构</h2>
+            <p>死亡不是终点，遗忘才是。</p>
+          </div>
+          <button class="banner-replace" type="button" data-banner="bannerWorld">✎ 替换头图</button>
+          <input class="banner-file" type="file" accept="image/*" data-banner="bannerWorld" hidden />
+        </div>
+      </div>
+
+      <div class="world-grid">
+        <div class="world-text">
+          <!-- 学生可改 5：轻量世界架构——简介 + 关键词 + 要点 + 折叠详情 -->
+          <p class="world-summary">在一个死者会化为白烬、唯有被记住才能继续存在的王国里，记忆成为权力，也成为诅咒；来自游戏之外的骑士必须穿过被遗忘侵蚀的土地，决定是否接过王座的记忆，拯救那位被困在王座上的「公主」。</p>
+
+          <!-- 学生可改：世界关键词标签，复制一个 <span> 就能添加自己的标签 -->
+          <p class="world-keywords-label">世界关键词</p>
+          <div class="world-keywords">
+            <span>白烬</span><span>记忆</span><span>遗忘</span><span>王座</span><span>数字故障</span>
+          </div>
+
+          <!-- 学生可改 5：每个维度都能点开看详细内容；形而上放最后 -->
+          <!-- 想加自己的维度？复制任意一组 <details>，改标题和文字即可 -->
+          <div class="world-dims">
+            <details class="world-dim">
+              <summary><strong>地理</strong>：世界长什么样？</summary>
+              <div class="world-dim-body">
+                <p>地图采用规模较小、路线明确的区域式结构：黑森林遮蔽视线，普通城镇位于森林另一侧，穿过森林登上海拔高处才能俯瞰被白烬侵蚀的城镇（Ashen Town），沿高地继续向上，最终抵达孤立而重要的王国与王座。森林、山体与悬崖形成天然阻隔，普通城镇无法直接看见王国。</p>
+              </div>
+            </details>
+            <details class="world-dim">
+              <summary><strong>生物</strong>：谁生活在这里？</summary>
+              <div class="world-dim-body">
+                <p>「白烬」是与死亡和记忆直接相关的特殊存在：外观近似白色花朵或发光菌落，花心呈深色、近似黑色眼睛；地表之下以细密的菌丝与根系网络彼此连接。人死后会直接转化为白烬，它承载死者部分记忆与意识痕迹，并随网络扩张逐渐汇入更大的集体意识，让人产生「被注视」的感觉。</p>
+              </div>
+            </details>
+            <details class="world-dim">
+              <summary><strong>魔法</strong>：世界如何运转？</summary>
+              <div class="world-dim-body">
+                <p>这个世界的规则是「铭记」：当有人记得并说出死者的名字，白烬便能继续维持；当一个人彻底无人提及，白烬会由白转灰，最终化作灰烬消散。名字既是身份标记，也是维系存在的凭证。王座是记忆网络的核心，统治者拥有为死者「授名」的能力，也因此被网络反过来吞噬。</p>
+              </div>
+            </details>
+            <details class="world-dim">
+              <summary><strong>科技</strong>：世界用什么工具？</summary>
+              <div class="world-dim-body">
+                <p>整体是古典西方奇幻的技术水平，而骑士作为从游戏之外闯入的来客，携带与世界规则错位的数字异质信号：手机能够转化为带有 8-bit 数字结构特征的大剑，披风边缘会出现像素化的数据方块消散，被这把武器击中的怪物不会留下尸体，只会被数据抹除、完全消失。</p>
+              </div>
+            </details>
+            <details class="world-dim">
+              <summary><strong>文化</strong>：世界如何生活？</summary>
+              <div class="world-dim-body">
+                <p>社会秩序围绕「铭记」形成：被记录、被纪念、被反复提及的人，更容易在白烬网络中持续存在。权力阶层拥有记录与保存名字的资源，普通平民的名字与经历则更容易从公共记忆中消失，死后的白烬也更快灰化。宗教与仪式承担着记录姓名、纪念死者、确认身份的职能。</p>
+              </div>
+            </details>
+            <details class="world-dim">
+              <summary><strong>形而上</strong>：世界相信什么？</summary>
+              <div class="world-dim-body">
+                <p>这个世界相信：死亡并不会让一个人消失，遗忘才会。记忆不只是怀念，而是维系死者存在的媒介；但铭记也并非平等的馈赠——它成为权力，也成为诅咒。「拯救公主」因此具有双重含义：救出王座上的存在，意味着打破记忆囚笼；但若无人接替维系网络，既有的记忆与白烬也将面临崩塌。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+      <div class="gallery grid-2">
+        <figure class="card lightbox-item">
+          <img src="assets/world/white-ash-sheet.png" alt="白烬设定图" />
+          <figcaption><span>白烬设定</span><small>死亡不是终点，而是另一种存在的开始</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item">
+          <img src="assets/world/white-ash-sheet2.png" alt="白烬设定图第二版" />
+          <figcaption><span>白烬设定 · 第二版</span><small>不同形态、结构示意与生长过程</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 02 场景设计 ============ -->
+    <section id="scenes" class="section">
+      <div class="section-head">
+        <div class="section-banner" id="bannerScenes">
+          <img src="assets/scenes/kingdom.jpg" alt="场景设计标题头图" />
+          <div class="banner-shade"></div>
+          <div class="banner-title">
+            <span class="num">02</span>
+            <h2>场景设计</h2>
+            <p>从普通城镇到白烬侵蚀之地，点击可放大查看。</p>
+          </div>
+          <button class="banner-replace" type="button" data-banner="bannerScenes">✎ 替换头图</button>
+          <input class="banner-file" type="file" accept="image/*" data-banner="bannerScenes" hidden />
+        </div>
+      </div>
+
+      <!-- 场景地图总览：点编号可跳到对应场景 -->
+      <div class="scene-map">
+        <img src="assets/scenes/map.png" alt="世界地图：普通城镇、黑森林、白烬城镇与白烬王国" />
+        <a class="map-pin" href="#scene-1" style="left:17%;top:26%">1</a>
+        <a class="map-pin" href="#scene-2" style="left:44%;top:57%">2</a>
+        <a class="map-pin" href="#scene-3" style="left:76%;top:45%">3</a>
+        <a class="map-pin" href="#scene-4" style="left:74%;top:12%">4</a>
+      </div>
+
+      <!-- 学生可改 7：复制下面的 card 就能增加更多场景 -->
+      <!-- data-desc 写场景描述，data-keywords 写场景关键词（用 / 分隔），点开大图时会显示 -->
+      <div class="gallery grid-4">
+        <figure class="card lightbox-item" id="scene-1"
+          data-desc="普通城镇（Normal Town）：位于黑森林另一侧的居民聚落，相对正常、有人烟，色彩与生活气息较为温和。由于森林与地形遮挡，从这里无法直接看见远方的王国。"
+          data-keywords="日常 / 温和 / 市镇"
+          data-behind="先画出温暖明亮的草稿确定生活气息，再细化为现在的样子，与之后白烬侵蚀的城镇形成明暗与色彩上的对照。"
+          data-process="assets/scenes/town-draft.png|小镇草稿, assets/scenes/town-final.png|终稿">
+          <img src="assets/scenes/town-final.png" alt="普通城镇概念场景" />
+          <figcaption><span>场景 01</span><small>普通城镇</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item" id="scene-2"
+          data-desc="黑森林：玩家进入世界后首先面对的区域，阴暗、密集，阻隔视线也阻隔方向。森林深处藏着料理魔女的移动料理屋——魔力不足的时候，幸运的话就能看见它亮着灯的窗。"
+          data-keywords="黑森林 / 魔法屋 / 萤火"
+          data-behind="黑森林的魔法屋：阴暗密林与温暖灯火的反差，让「安全屋」在迷失感中成为视觉锚点；发光蘑菇与萤火呼应白烬的微光。">
+          <img src="assets/scenes/black-forest.png" alt="黑森林与魔法屋概念场景" />
+          <figcaption><span>场景 02</span><small>黑森林 · 魔法屋</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item" id="scene-3"
+          data-desc="白烬侵蚀的城镇（Ashen Town）：属于平民生活的区域，整体灰暗、衰败，白烬如蛛网般沿地面与建筑蔓延，花心深处的黑色瞳孔注视着来客。这里是从正常世界走向异常世界的过渡地带。"
+          data-keywords="白烬 / 衰败 / 注视"
+          data-behind="白烬以贴地菌落与网状结构蔓延，而不是高大的花海；每片菌落只留少数花朵作为识别点，花心是近似黑色眼睛的核心。"
+          data-process="assets/scenes/town-draft.png|城镇草图, assets/scenes/ashen-town.png|终稿">
+          <img src="assets/scenes/ashen-town.png" alt="白烬侵蚀的城镇概念场景" />
+          <figcaption><span>场景 03</span><small>白烬侵蚀的城镇</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item" id="scene-4"
+          data-desc="王国 / 王座区域：白烬网络与王国权力结构的核心，整个记忆网络的汇集点。视觉上反而更明亮、更鲜亮，与平民区域形成反差——明亮不代表安全，而是带着不自然的秩序感。"
+          data-keywords="王座 / 白烬 / 记忆网络"
+          data-behind="王座是视觉与叙事的焦点：白烬沿台阶向上汇聚，越靠近王座，被注视的感觉越明显。"
+          data-process="assets/scenes/throne-draft.jpg|王座草稿, assets/scenes/throne.png|王座, assets/scenes/throne-final.jpg|王座终稿">
+          <img src="assets/scenes/throne-final.jpg" alt="王国与王座概念场景终稿" />
+          <figcaption><span>场景 04</span><small>王国 · 王座</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 03 角色设计 ============ -->
+    <section id="characters" class="section">
+      <div class="section-head">
+        <div class="section-banner" id="bannerCharacters">
+          <img src="assets/characters/group-chibi.png" alt="角色设计标题头图" />
+          <div class="banner-shade"></div>
+          <div class="banner-title">
+            <span class="num">03</span>
+            <h2>角色设计</h2>
+            <p>骑士、国王与旅途中的伙伴们，点开卡片查看完整设定。</p>
+          </div>
+          <button class="banner-replace" type="button" data-banner="bannerCharacters">✎ 替换头图</button>
+          <input class="banner-file" type="file" accept="image/*" data-banner="bannerCharacters" hidden />
+        </div>
+      </div>
+
+      <!-- 角色全家福：默认原图，点右上角按钮切换 Q 版 -->
+      <div class="char-block">
+        <h3 class="char-block-title">角色全家福</h3>
+        <div class="group-wrap">
+        <figure class="media-card char-overview lightbox-item" id="groupPhoto">
+          <img src="assets/characters/group.png" alt="角色全家福" />
+          <figcaption>角色全家福 · 全体角色合照，点击可放大</figcaption>
+        </figure>
+        <button type="button" class="group-toggle" id="groupToggle">✦ 切换 Q 版</button>
+        </div>
+      </div>
+
+      <!-- 角色关系图：两张并排 -->
+      <div class="char-block">
+        <h3 class="char-block-title">角色关系图</h3>
+        <div class="relation-row">
+        <figure class="media-card lightbox-item relation-main">
+          <img src="assets/characters/relation-1.jpg" alt="角色关系图" />
+          <figcaption>角色关系图 · 标出角色之间的联系，点击可放大</figcaption>
+        </figure>
+        <div class="relation-side">
+          <figure class="media-card lightbox-item">
+            <img src="assets/characters/relation-2.jpg" alt="角色关系图：艾卡·莉丝与小艾卡" />
+            <figcaption>角色关系图 · 艾卡·莉丝与小艾卡，点击可放大</figcaption>
+          </figure>
+          <figure class="media-card lightbox-item">
+            <img src="assets/characters/relation-3.png" alt="迷路偶遇：主角与小艾卡" />
+            <figcaption>迷路偶遇 · 主角魔力耗尽迷路时，小艾卡会把你领回料理屋，点击可放大</figcaption>
+          </figure>
+        </div>
+        </div>
+      </div>
+
+      <!-- 角色设定卡：左侧大图 + 右侧小卡切换 -->
+      <div class="char-block">
+        <h3 class="char-block-title">角色设定卡</h3>
+
+      <!-- 学生可改 10：角色卡片 -->
+      <!-- 点卡片打开角色详情：上方可切换多张图（立绘/三视图），右侧六个信息按钮可点开查看 -->
+      <!-- <template> 里：char-image = 一张可切换的图；char-field = 一个信息按钮的内容 -->
+      <!-- 角色展示台：左侧大图展示当前选中的角色，右侧小卡切换；点左侧大图进入角色详情 -->
+      <div class="char-showcase">
+        <figure class="media-card char-stage" id="charStage">
+          <div class="char-img-wrap">
+            <img id="charStageImg" src="assets/characters/knight.jpg" alt="「你」角色卡" />
+            <span class="role-badge" id="charStageBadge">玩家角色</span>
+          </div>
+          <figcaption><span id="charStageName">「你」</span><small id="charStageRole">骑士 · 异界来客</small></figcaption>
+        </figure>
+        <div class="char-thumbs">
+        <figure class="card portrait char-card" data-behind="骑士的性别表达保持中性：妹妹头、带兜帽的披风与局部护甲，数字故障只集中在面部与披风下摆等局部，避免变成全身像素风。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/knight.jpg" alt="骑士角色卡" />
+            <span class="role-badge">玩家角色</span>
+          </div>
+          <figcaption><span>「你」</span><small>骑士 · 异界来客</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="角色立绘" data-src="assets/characters/knight.jpg"></div>
+            <div class="char-image" data-label="三视图" data-src="assets/characters/knight-views.png"></div>
+            <div class="char-image" data-label="武器细节" data-src="assets/characters/knight-weapon.png"></div>
+            <div class="char-image" data-label="剧情镜头" data-src="assets/characters/knight-shot.png"></div>
+            <div class="char-field" data-label="身份">骑士 · 玩家角色，从游戏世界之外穿入的异界来客。</div>
+            <div class="char-field" data-label="能力">手机任务导航 / 武器变换 / 数据消灭。</div>
+            <div class="char-field" data-label="角色背景">你进入了“SAVE THE PRINCESS”游戏世界中，系统发布了游戏任务，于是你踏上旅途。你的手机是了解这个世界的途径，不仅可以导航，还可以转化成你的武器，被它攻击到的怪物不会留下尸体，只会数据抹除完全消失。面对国王的求助，你将作出你的选择。</div>
+            <div class="char-field" data-label="武器" data-img="assets/characters/knight-weapon.png">手机转化的 8-bit 数字巨剑——现实物件与游戏规则的融合，也是“现实来客”身份的视觉符号。</div>
+            <div class="char-slogan">面对国王的求助，你将作出你的选择。</div>
+          </template>
+        </figure>
+        <figure class="card portrait char-card" data-behind="人形状态仍保留可被拯救的姿态：身体部分与白烬、菌丝融合，同时呈现神性、孤独感与被操控的意味。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/king-human.jpg" alt="国王人类形态角色卡" />
+            <span class="role-badge">王座之上</span>
+          </div>
+          <figcaption><span>？？？</span><small>被困的国王【公主】</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="人类形态" data-src="assets/characters/king-human.jpg"></div>
+            <div class="char-image" data-label="人形态三视图" data-src="assets/characters/king-human-views.png"></div>
+            <div class="char-field" data-label="身份">被困的国王【公主】，王国记忆的维系者。</div>
+            <div class="char-field" data-label="能力">赋予名称 / 链接记忆。</div>
+            <div class="char-field" data-label="角色背景">这个世界相信：死亡并不会让一个人消失，遗忘才会。于是，国王拥有了为死者“授名”的能力，成为了整个王国记忆的维系者。但是人的寿命真的有这么长吗？寻找不到下一任国王的白烬们，控制国王，延续了它作为人的寿命，而代价就是不能离开王座，离开王国。</div>
+            <div class="char-slogan">死亡并不会让一个人消失，遗忘才会。</div>
+          </template>
+        </figure>
+        <figure class="card portrait char-card" data-behind="怪物形态强调自我被抹除后的空洞感：无头、四臂，后方双臂如提线般被牵制并悬挂秤盘；口部被白烬覆盖，口部与胸口各有一只眼睛。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/king-monster.jpg" alt="国王怪物形态角色卡" />
+            <span class="role-badge">异化形态</span>
+          </div>
+          <figcaption><span>？？？</span><small>国王 · 怪物形态</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="怪物形态" data-src="assets/characters/king-monster.jpg"></div>
+            <div class="char-image" data-label="怪物形态三视图" data-src="assets/characters/king-monster-views.png"></div>
+            <div class="char-field" data-label="身份">被困的国王【公主】· 异化后的傀儡。</div>
+            <div class="char-field" data-label="能力">侵蚀 / 链接记忆 / 公正审判。</div>
+            <div class="char-field" data-label="角色背景">见到囚禁于王座的国王后，ta 向你发出了求救信号。救 ta，你就要成为下一任国王，交接这份“责任”；不救 ta，为了不让世界成为集体意识、走向毁灭，你必须除掉国王。白烬们为了自救，抹除了国王最后的一丝人性，国王成了傀儡，名字与灵魂放在了审判的天秤上。</div>
+            <div class="char-slogan">名字与灵魂，放在了审判的天秤上。</div>
+          </template>
+        </figure>
+        <figure class="card portrait char-card" data-behind="料理女巫的原型与黑猫有关：黑色皮肤配白金色魔法纹路，服装是简洁温暖的两层结构，帽子带有锅具般的轮廓。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/witch.jpg" alt="料理魔女角色卡" />
+            <span class="role-badge">料理女巫</span>
+          </div>
+          <figcaption><span>艾卡·莉丝</span><small>移动料理屋的主人</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="角色立绘" data-src="assets/characters/witch.jpg"></div>
+            <div class="char-field" data-label="身份">料理女巫，黑森林里移动房屋的主人。</div>
+            <div class="char-field" data-label="能力">大锅炖：回复魔法 / 井井有条 / 卷尾。</div>
+            <div class="char-field" data-label="角色背景">黑森林里移动房屋的主人，拥有热情豪迈的性子与超高效的动手能力。为了寻觅多种料理食材，料理师不会长期停留在一个地点。他们四海为家，或许在魔力不足的时候，可以非常幸运地见到这个料理屋，它的主人艾卡·莉丝会非常乐意给予救助。</div>
+            <div class="char-slogan">在魔力不足的时候，幸运的话就能见到我的料理屋。</div>
+          </template>
+        </figure>
+        <figure class="card portrait char-card" data-behind="邮差是独立于世界之外的存在：不受时间束缚、被所有世界所需要，因此进入世界后免疫任何伤害。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/postman.jpg" alt="邮差角色卡" />
+            <span class="role-badge">邮差</span>
+          </div>
+          <figcaption><span>驿</span><small>穿梭于各个世界的邮差</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="角色立绘" data-src="assets/characters/postman.jpg"></div>
+            <div class="char-field" data-label="身份">邮差，独立于世界之外的送信人。</div>
+            <div class="char-field" data-label="能力">任意门 / 伤害免疫。</div>
+            <div class="char-field" data-label="角色背景">独立于世界之外的邮差，在各个世界送信送货，不受时间束缚，只要有人需要送信，他会立马开启任意门过来收件。由于身份特殊，被所有世界所需要，进入世界后将免疫任何伤害。强大的记忆力让他对各个世界都有所了解，但是员工太少工作太多导致脾气比较暴躁。</div>
+            <div class="char-slogan">只要有人需要送信，我会立马开启任意门过来收件。</div>
+          </template>
+        </figure>
+        <figure class="card portrait char-card" data-behind="黑猫形态时头顶大盘子，强化料理主题；人形不爱说话，脚踝带铃铛，帽檐悬挂少量厨具。">
+          <div class="char-img-wrap">
+            <img src="assets/characters/cat.jpg" alt="黑猫角色卡" />
+            <span class="role-badge">魔女的黑猫</span>
+          </div>
+          <figcaption><span>小艾卡</span><small>料理屋的助手</small></figcaption>
+          <template class="char-detail-data">
+            <div class="char-image" data-label="角色立绘" data-src="assets/characters/cat.jpg"></div>
+            <div class="char-image" data-label="三视图" data-src="assets/characters/cat-views.png"></div>
+            <div class="char-image" data-label="黑猫原型" data-src="assets/characters/cat-prototype.png"></div>
+            <div class="char-image" data-label="帽子细节" data-src="assets/characters/cat-hat.png"></div>
+            <div class="char-image" data-label="武器细节" data-src="assets/characters/cat-weapon.png"></div>
+            <div class="char-field" data-label="身份">魔女的黑猫，移动料理屋的助手。</div>
+            <div class="char-field" data-label="能力">形态转化 / 五感强化 / 食物料理 Lv.1。</div>
+            <div class="char-field" data-label="角色背景">黑森林移动料理屋主人的助手，料理魔女的咒语让它从黑猫转变为人类，不爱说话。当主人外出时，负责看家准备食物招待客人。不喜欢宅在家里，或许在森林的某个角落会意外看见这个小家伙。若是需要帮助，它会引领你到达神秘的料理屋。</div>
+            <div class="char-field" data-label="武器" data-img="assets/characters/cat-weapon.png">弯曲并带烟雾的法杖，杖顶挂着小小的厨具。</div>
+            <div class="char-slogan">若是需要帮助，我会引领你到达神秘的料理屋。</div>
+          </template>
+        </figure>
+        </div>
+      </div>
+      <p class="note">
+        点右侧小卡切换左侧展示的角色；点左侧大图进入角色详情——上方切换立绘 / 三视图 / 细节图，右侧按钮查看身份、能力、角色背景与武器，底部是角色口号与创作花絮。
+      </p>
+      </div>
+    </section>
+
+    <!-- ============ 04 UI 界面设计 ============ -->
+    <section id="ui" class="section">
+      <div class="section-head">
+        <div class="section-banner" id="bannerUi">
+          <img src="assets/ui/ui-menu.png" alt="UI 界面设计标题头图" />
+          <div class="banner-shade"></div>
+          <div class="banner-title">
+            <span class="num">04</span>
+            <h2>UI 界面设计</h2>
+            <p>登录界面、主菜单与功能面板：古典装饰与数字故障并存，点击可放大。</p>
+          </div>
+          <button class="banner-replace" type="button" data-banner="bannerUi">✎ 替换头图</button>
+          <input class="banner-file" type="file" accept="image/*" data-banner="bannerUi" hidden />
+        </div>
+      </div>
+
+      <div class="gallery grid-2">
+        <figure class="card lightbox-item"
+          data-desc="游戏登录 / 开始界面：露台上远眺白烬王国，「SAVE THE PRINCESS」主标题以做旧银质衬线字呈现，先给玩家温馨明亮的故事感。"
+          data-keywords="登录界面 / 主标题 / 开始画面">
+          <img src="assets/hero-cover.jpg" alt="登录界面 UI" />
+          <figcaption><span>登录界面</span><small>游戏开始画面</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item"
+          data-desc="主菜单：以罗盘为中心的功能轮盘——角色图鉴、故事预览、任务书、技能树、生物图鉴、背包、记忆收集、地图、设置，黑紫底色配白烬花枝边框。"
+          data-keywords="主菜单 / 功能轮盘 / 罗盘">
+          <img src="assets/ui/ui-menu.png" alt="主菜单功能选择界面" />
+          <figcaption><span>主菜单</span><small>功能选择轮盘</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item"
+          data-desc="技能界面：技能树显示在骑士的手机中——现实物件承载游戏规则；右侧为技能详情与升级面板，克制地使用数字粒子与故障边缘。"
+          data-keywords="技能树 / 手机载体 / 升级">
+          <img src="assets/ui/ui-skills.png" alt="技能界面 UI" />
+          <figcaption><span>技能界面</span><small>手机中的技能树</small></figcaption>
+        </figure>
+        <figure class="card lightbox-item"
+          data-desc="生物图鉴：书页式双栏布局，左侧条目列表、右侧图鉴详情。当前条目为「白烬」——黏菌类，吸收记忆、蔓延生长。"
+          data-keywords="生物图鉴 / 白烬 / 书页">
+          <img src="assets/ui/ui-codex.png" alt="生物图鉴界面" />
+          <figcaption><span>生物图鉴</span><small>白烬条目</small></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="char-block-title ui-sub-title">UI 组件</h3>
+      <div class="gallery grid-3">
+        <figure class="card portrait lightbox-item"
+          data-desc="角色卡模板：空白卡框，姓名 / 身份 / 能力栏 + 立绘框 + 道具格，撕裂纸边与白烬花枝装帧。"
+          data-keywords="角色卡 / 模板 / 纸质感">
+          <img src="assets/ui/char-card-frame.png" alt="角色卡 UI 模板" />
+          <figcaption><span>角色卡模板</span><small>空白卡框</small></figcaption>
+        </figure>
+        <figure class="card portrait lightbox-item"
+          data-desc="UI 标题字：SAVE THE PRINCESS 银白衬线标题，配星芒与白烬花枝，用于界面左上角与标题处。"
+          data-keywords="标题字 / 星芒 / 衬线">
+          <img src="assets/ui/logo-title.png" alt="UI 标题字" />
+          <figcaption><span>UI 标题字</span><small>标题 / 页眉用</small></figcaption>
+        </figure>
+        <figure class="card portrait lightbox-item"
+          data-desc="分隔花枝：白烬花朵延展出的荆棘长线，用于界面分栏与标题下划线。"
+          data-keywords="分隔线 / 花枝 / 荆棘">
+          <img src="assets/ui/divider-flower.png" alt="分隔花枝 UI 组件" />
+          <figcaption><span>分隔花枝</span><small>分栏 / 装饰线</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 宣传视频 ============ -->
+    <section id="video" class="section">
+      <div class="section-head">
+        <div class="section-banner" id="bannerVideo">
+          <img src="assets/scenes/throne-final.jpg" alt="宣传视频标题头图" />
+          <div class="banner-shade"></div>
+          <div class="banner-title">
+            <span class="num">05</span>
+            <h2>宣传视频</h2>
+            <p>穿过黑森林与被遗忘的土地，去拯救王座上的「公主」。</p>
+          </div>
+          <button class="banner-replace" type="button" data-banner="bannerVideo">✎ 替换头图</button>
+          <input class="banner-file" type="file" accept="image/*" data-banner="bannerVideo" hidden />
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <!-- 宣传片：拯救公主 PV -->
+        <video controls playsinline poster="assets/hero-cover.jpg">
+          <source src="assets/video/promo.mp4" type="video/mp4" />
+          你的浏览器不支持 video 标签。
+        </video>
+      </div>
+    </section>
+
+    <!-- ============ 联系作者（页面最后） ============ -->
+    <!-- 学生可改：直接改文字、邮箱和链接 -->
+    <section id="contact" class="section contact-section">
+      <div class="author-contact">
+        <h3>联系作者</h3>
+        <p>喜欢这个世界？欢迎联系作者交流。</p>
+        <ul>
+          <li>作者：<strong>林雨童 · 202400602030</strong></li>
+          <li>班级：<strong>24级新媒体 1 班</strong></li>
+          <li>邮箱：<a href="mailto:2315369154@qq.com">2315369154@qq.com</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>✦ SAVE THE PRINCESS · 死亡、记忆与遗忘之间的黑暗奇幻寓言 ✦</p>
+    <p class="small">世界观 / 场景 / 角色 / 影像均为原创设计，AI 辅助生成画面。</p>
+  </footer>
+
+  <!-- ============ 学生本地 UI 上传面板 ============ -->
+  <button class="ui-toggle" id="uiToggle" aria-expanded="false">✦ UI 设置</button>
+  <aside class="ui-panel" id="uiPanel" hidden>
+    <div class="ui-panel-head">
+      <h3>UI 风格化</h3>
+      <button class="ui-x" id="uiClose" aria-label="关闭">×</button>
+    </div>
+    <p class="ui-hint">选自己的图片，实时预览。设置只保存在当前浏览器。</p>
+
+    <label class="ui-field">站点 Logo
+      <input type="file" data-target="logo" accept="image/*" />
+    </label>
+    <label class="ui-field">首屏背景
+      <input type="file" data-target="hero" accept="image/*" />
+    </label>
+    <label class="ui-field">世界架构头图
+      <input type="file" data-target="bannerWorld" accept="image/*" />
+    </label>
+    <label class="ui-field">场景设计头图
+      <input type="file" data-target="bannerScenes" accept="image/*" />
+    </label>
+    <label class="ui-field">角色设计头图
+      <input type="file" data-target="bannerCharacters" accept="image/*" />
+    </label>
+    <label class="ui-field">UI 设计头图
+      <input type="file" data-target="bannerUi" accept="image/*" />
+    </label>
+    <label class="ui-field">宣传视频头图
+      <input type="file" data-target="bannerVideo" accept="image/*" />
+    </label>
+    <label class="ui-field">主强调色
+      <input type="color" data-color="--gold" value="#c9b8e8" />
+    </label>
+
+    <button class="ui-reset" id="uiReset">恢复默认</button>
+    <p class="ui-foot">建议每张图 &lt; 1MB，避免浏览器存储空间不足。</p>
+  </aside>
+
+  <!-- 角色详情弹层：上方切换图片，右侧信息按钮，由 script.js 控制 -->
+  <div id="charModal" class="char-modal" hidden>
+    <button class="char-modal-close" aria-label="关闭">×</button>
+    <div class="char-modal-panel">
+      <div class="char-modal-media">
+        <div id="charImgTabs" class="char-img-tabs"></div>
+        <img id="charModalImg" class="char-modal-img" src="" alt="" />
+        <p id="charImgLabel" class="char-img-label"></p>
+        <!-- 角色色卡：放在立绘侧下方，打开详情即可看到 -->
+        <div id="charColorStrip" class="char-color-strip" hidden></div>
+      </div>
+      <div class="char-modal-side">
+        <h3 id="charModalName"></h3>
+        <p id="charModalRole" class="char-modal-role"></p>
+        <div class="char-slogan-row">
+          <blockquote id="charSlogan" class="char-slogan" hidden></blockquote>
+          <div id="charVoiceWrap" class="char-voice-wrap" hidden>
+            <button id="charVoiceBtn" class="char-voice-btn" type="button">▶ 听角色的声音</button>
+            <audio id="charVoiceAudio" preload="none"></audio>
+          </div>
+        </div>
+        <div id="charInfoTabs" class="char-info-tabs"></div>
+        <div id="charInfoBody" class="char-info-body"></div>
+        <!-- 创作花絮：放在详情最底部，卡片写了 data-behind 时显示一个可展开的按钮 -->
+        <details class="work-behind" id="charBehind" hidden>
+          <summary class="work-behind-label">✦ 创作花絮</summary>
+          <p class="work-behind-text" id="charBehindText"></p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 点击图片放大的弹层，由 script.js 控制 -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="关闭">×</button>
+    <div class="lightbox-body">
+      <div class="lightbox-main">
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-info">
+          <p id="lightbox-cap"></p>
+          <p id="lightbox-desc" class="lightbox-desc" hidden></p>
+          <div id="lightbox-keywords" class="lightbox-keywords" hidden></div>
+          <!-- 当前作品写了创作花絮时，点开大图后显示一个可展开的按钮 -->
+          <details class="work-behind" id="lightboxBehind" hidden>
+            <summary class="work-behind-label">✦ 创作花絮</summary>
+            <p class="work-behind-text" id="lightboxBehindText"></p>
+          </details>
+        </div>
+      </div>
+      <!-- 制作过程：卡片写了 data-process 时，右侧按顺序列出各版本，点击可切换主图 -->
+      <div class="lightbox-process" id="lightboxProcess" hidden>
+        <p class="lightbox-process-title">制作过程</p>
+        <div class="lightbox-process-list" id="lightboxProcessList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=16"></script>
+</body>
+</html>

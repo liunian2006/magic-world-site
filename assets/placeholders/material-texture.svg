@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b2145"/><stop offset="1" stop-color="#0b0f1f"/>
+    </linearGradient>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 H24 M0 12 H24 M0 0 V24 M12 0 V24" stroke="#d8b46a" stroke-width="0.6" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1080" height="680" fill="url(#weave)" stroke="#d8b46a" stroke-width="2" stroke-dasharray="10 8" opacity="0.9"/>
+  <text x="600" y="380" text-anchor="middle" fill="#d8b46a" font-family="sans-serif" font-size="58">材质与纹理</text>
+  <text x="600" y="440" text-anchor="middle" fill="#8f8aa8" font-family="sans-serif" font-size="26">替换为你的材质 / 纹理图（布料、金属、皮革……）</text>
+  <text x="600" y="490" text-anchor="middle" fill="#5f5a78" font-family="sans-serif" font-size="20">assets/characters/material-1.jpg</text>
+</svg>
